@@ -77,6 +77,50 @@
       text-shadow: 0 0 10px black;
     }
  
+    #mobileControls {
+  position: fixed;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+  display: none;
+  pointer-events: auto;
+}
+
+#mobileControls .row {
+  display: flex;
+  gap: 8px;
+}
+
+#mobileControls button {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid #999;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 24px;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+
+#mobileControls button:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 700px) {
+  #mobileControls {
+    display: flex;
+  }
+  #controls {
+    display: none;
+  }
+
+} 
     </style>
     <script type="importmap">
       {
@@ -88,6 +132,19 @@
     </script>
   </head>
   <body>
+
+
+     <div id="mobileControls">
+  <div class="row">
+    <button id="btnUp">▲</button>
+  </div>
+  <div class="row">
+    <button id="btnLeft">◀</button>
+    <button id="btnDown">▼</button>
+    <button id="btnRight">▶</button>
+  </div>
+</div>
+
  
   <div id="controls">
     <div>W - Move Up</div>
@@ -104,6 +161,7 @@
     </div>
   </div>
 
+ 
     <script type="module" src="index.js"></script>
   </body>
 </html>

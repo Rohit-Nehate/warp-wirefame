@@ -22,6 +22,9 @@ restartBtn.addEventListener("click", () => {
   }
 });
 
+
+
+
 const colorArray = [0xff0000, 0x00ff00, 0x0000ff, 0xffff00, 0xff00ff, 0x00ffff];
 
 const w = window.innerWidth;
@@ -151,7 +154,7 @@ const clock = new THREE.Clock();
 let elapsedMs = 0;
 let speedMultiplier = 1.5;
 
-const moveSpeed = 0.8; 
+let moveSpeed = 0.8; 
 let offsetX = 0; 
 let offsetY = 0;
 const maxOffset = tubeRadius * 0.7; 
@@ -166,6 +169,30 @@ const keys = {
 let gameOver = false;
 let score = 0;
 let highScore = 0;
+
+//MOBILE CONTROLS
+const btnUp = document.getElementById("btnUp");
+const btnLeft = document.getElementById("btnLeft");
+const btnDown = document.getElementById("btnDown");
+const btnRight = document.getElementById("btnRight");
+
+function bindButtonToKey(button, keyName) {
+  if (!button) return;
+  const onDown = (e) => { e.preventDefault(); keys[keyName] = true; };
+  const onUp = (e) => { e.preventDefault(); keys[keyName] = false; };
+
+  button.addEventListener("touchstart", onDown, { passive: false });
+  button.addEventListener("touchend", onUp, { passive: false });
+  button.addEventListener("touchcancel", onUp, { passive: false });
+
+  button.addEventListener("mousedown", onDown);
+  window.addEventListener("mouseup", onUp);
+}
+
+bindButtonToKey(btnUp, "w");
+bindButtonToKey(btnLeft, "a");
+bindButtonToKey(btnDown, "s");
+bindButtonToKey(btnRight, "d");
 
 
 
@@ -186,6 +213,8 @@ window.addEventListener("keyup", (e) => {
   if (key === "s") keys.s = false;
   if (key === "d") keys.d = false;
 });
+
+
 
 // UPDATE CAMERA
 let looptime;
@@ -247,6 +276,7 @@ playerBody.addEventListener("collide", (e) => {
 function resetGame() {
   gameOver = false;
   offsetX = 0;
+  moveSpeed = 0.8;
   speedMultiplier = 1.5
   offsetY = 0;
   elapsedMs = 0;
@@ -258,6 +288,7 @@ let loopElasped = 0;
 const loopDone = () => {    
 // moveSpeed = moveSpeed + 0.1
 loopElasped=0
+moveSpeed += 0.1
 speedMultiplier += 0.3
 loopcompete = (looptime/speedMultiplier)
 tubeLines.material.color.set(colorArray[Math.floor(Math.random()*colorArray.length)]);
