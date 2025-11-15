@@ -42,6 +42,8 @@ renderer.setSize(w, h);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); 
 
 // Optional: keep controls for debugging, but disabled for gameplay
 const controls = new OrbitControls(camera, renderer.domElement);
